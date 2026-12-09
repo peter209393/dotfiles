@@ -253,6 +253,9 @@ return {
 		vim.list_extend(ensure_installed, {
 			"stylua", -- Used to format Lua code
 		})
+		ensure_installed = vim.tbl_filter(function(name)
+			return name ~= "zls"
+		end, ensure_installed)
 		require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
 		-- mason-lspconfig v2 移除了 handlers 选项(会被静默忽略),

@@ -65,6 +65,7 @@ else
 end
 
 if vim.g.neovide then
-	vim.g.neovide_scale_factor = 1.0 -- Default value, adjust as needed
+	vim.o.guifont = "FiraCode Nerd Font:h15"
+	vim.g.neovide_scale_factor = 1.0
 	vim.g.neovide_cursor_animation_length = 0.08
 end

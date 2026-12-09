@@ -116,10 +116,11 @@ directory = "/home/peter/hyprland_wallpapers"
     recursive = false
 
     [wallpaper.default]
-    path = "/home/peter/hyprland_wallpapers/1347284.png"
+    [wallpaper.default]
+    path = "/home/peter/hyprland_wallpapers/ign_zorin.png"
 
     [wallpaper.last]
-    path = "/home/peter/hyprland_wallpapers/1347284.png"
+    path = "/home/peter/hyprland_wallpapers/ign_zorin.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/peter/hyprland_wallpapers/1347284.png"
@@ -128,4 +129,4 @@ directory = "/home/peter/hyprland_wallpapers"
     path = "/home/peter/hyprland_wallpapers/tacosauceninja-shadows-die-twice.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/peter/hyprland_wallpapers/platforms.png"
+    path = "/home/peter/hyprland_wallpapers/ign_zorin.png"
