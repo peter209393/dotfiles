@@ -41,11 +41,11 @@ m=[c['address'] for c in cs if c.get('class')=='agent-float']
 print(m[0] if m else '')
 ")
     if [ -n "$addr" ]; then
-        hyprctl dispatch togglespecialworkspace agent >/dev/null
+        hyprctl dispatch 'hl.dsp.workspace.toggle_special("agent")' >/dev/null
     else
         spawn_agent
         wait_mapped hyprctl clients -j
-        hyprctl dispatch togglespecialworkspace agent >/dev/null
+        hyprctl dispatch 'hl.dsp.workspace.toggle_special("agent")' >/dev/null
     fi
     exit 0
 fi

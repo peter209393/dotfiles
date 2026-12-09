@@ -8,6 +8,7 @@
 *.pid
 *.db
 fish/conf.d/local.fish
+scripts/__pycache__/
 
 # 工具生成的隐藏目录/文件(.claude/worktrees 等)
 /.claude/

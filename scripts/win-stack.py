@@ -8,6 +8,14 @@ def hyprctl(*args):
     return subprocess.run(["hyprctl", *args], capture_output=True, text=True).stdout
 
 
+def dispatch(lua):
+    return hyprctl("dispatch", lua)
+
+
+def focus(address):
+    return dispatch('hl.dsp.focus({ window = "address:%s" })' % address)
+
+
 def ws_clients(ws):
     clients = json.loads(hyprctl("clients", "-j"))
     return [c for c in clients if c["workspace"]["id"] == ws and not c["floating"]]
@@ -17,8 +25,8 @@ def direction(anchor, win):
     dx = anchor["at"][0] - win["at"][0]
     dy = anchor["at"][1] - win["at"][1]
     if abs(dx) > abs(dy):
-        return "r" if dx > 0 else "l"
-    return "d" if dy > 0 else "u"
+        return "right" if dx > 0 else "left"
+    return "down" if dy > 0 else "up"
 
 
 def stack_on(ws, active):
@@ -29,25 +37,25 @@ def stack_on(ws, active):
     if anchor is None:
         return
     if not anchor["grouped"]:
-        hyprctl("dispatch", "focuswindow", "address:" + anchor["address"])
-        hyprctl("dispatch", "togglegroup")
+        focus(anchor["address"])
+        dispatch("hl.dsp.group.toggle()")
     for addr in [c["address"] for c in wins if c["address"] != anchor["address"]]:
         cur = ws_clients(ws)
         me = next((c for c in cur if c["address"] == addr), None)
         group = next((c for c in cur if c["address"] == anchor["address"]), None)
         if me is None or group is None or me["grouped"]:
             continue
-        hyprctl("dispatch", "focuswindow", "address:" + addr)
-        hyprctl("dispatch", "moveintogroup", direction(group, me))
-    hyprctl("dispatch", "focuswindow", "address:" + anchor["address"])
+        focus(addr)
+        dispatch('hl.dsp.window.move({ into_group = "%s" })' % direction(group, me))
+    focus(anchor["address"])
 
 
 def stack_off(ws, active):
     for c in ws_clients(ws):
         if c["grouped"]:
-            hyprctl("dispatch", "focuswindow", "address:" + c["address"])
-            hyprctl("dispatch", "moveoutofgroup")
-    hyprctl("dispatch", "focuswindow", "address:" + active)
+            focus(c["address"])
+            dispatch("hl.dsp.window.move({ out_of_group = true })")
+    focus(active)
 
 
 def main():

@@ -98,6 +98,16 @@ key = "L"
 mods = "Control"
 
 [[keyboard.bindings]]
+action = "ScrollLineUp"
+key = "K"
+mods = "Alt"
+
+[[keyboard.bindings]]
+action = "ScrollLineDown"
+key = "J"
+mods = "Alt"
+
+[[keyboard.bindings]]
 action = "ScrollPageUp"
 key = "PageUp"
 mode = "~Alt"

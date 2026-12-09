@@ -1,4 +1,4 @@
-config_version = 14
+config_version = 16
 
 [bar.default]
 position = "top"
@@ -26,7 +26,7 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-1", "
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -53,7 +53,7 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-1", "
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -80,7 +80,7 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-1", "
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -116,13 +116,16 @@ directory = "/home/peter/hyprland_wallpapers"
     recursive = false
 
     [wallpaper.default]
-    path = "/home/peter/hyprland_wallpapers/charcoal hill.jpg"
+    path = "/home/peter/hyprland_wallpapers/1347284.png"
 
     [wallpaper.last]
-    path = "/home/peter/hyprland_wallpapers/charcoal hill.jpg"
+    path = "/home/peter/hyprland_wallpapers/1347284.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/peter/hyprland_wallpapers/charcoal hill.jpg"
+    path = "/home/peter/hyprland_wallpapers/1347284.png"
+
+    [wallpaper.monitors.FALLBACK]
+    path = "/home/peter/hyprland_wallpapers/tacosauceninja-shadows-die-twice.png"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/peter/hyprland_wallpapers/platforms.png"
