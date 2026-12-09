@@ -68,7 +68,7 @@ dotfiles/
 ├── i3/                       # i3 window manager config
 ├── sway/                     # Sway window manager config
 ├── waybar/                   # Waybar status bar (config + style.css)
-├── hypr/                     # Hyprland config (hyprland.conf, 1.5x HiDPI scaling)
+├── hypr/                     # Hyprland config (hyprland.lua, 1.5x HiDPI scaling)
 ├── ly/                       # ly display manager config (install.sh deploys it to /etc/ly/config.ini; greeter on tty2)
 ├── noctalia/                 # Noctalia shell settings.toml (stowed to ~/.local/state/noctalia, not ~/.config)
 ├── scripts/                  # standalone scripts
@@ -212,7 +212,7 @@ Logs go to `~/.local/state/obsidian-sync.log`. Before a big vault reorganization
 
 ### Floating agent window (Linux / sway only)
 
-`sway/config` binds `Alt+G` to `scripts/agent-float-toggle.sh`: it starts `pi` if not running, and shows/hides it in a scratchpad otherwise. The script path is absolute; adjust it if the repo lives elsewhere. `hypr/hyprland.conf` binds the same key via a `special:agent` workspace.
+`sway/config` binds `Alt+G` to `scripts/agent-float-toggle.sh`: it starts `pi` if not running, and shows/hides it in a scratchpad otherwise. The script path is absolute; adjust it if the repo lives elsewhere. `hypr/hyprland.lua` binds the same key via a `special:agent` workspace.
 
 ### Display manager: ly (Linux only)
 

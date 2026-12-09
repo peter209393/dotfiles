@@ -68,7 +68,7 @@ dotfiles/
 ├── i3/                       # i3 窗口管理器配置
 ├── sway/                     # Sway 窗口管理器配置
 ├── waybar/                   # Waybar 状态栏(config + style.css)
-├── hypr/                     # Hyprland 配置(hyprland.conf,1.5x HiDPI 缩放)
+├── hypr/                     # Hyprland 配置(hyprland.lua,1.5x HiDPI 缩放)
 ├── ly/                       # ly 显示管理器配置(install.sh 部署到 /etc/ly/config.ini;登录界面在 tty2)
 ├── noctalia/                 # Noctalia shell settings.toml(stow 到 ~/.local/state/noctalia,不是 ~/.config)
 ├── scripts/                  # 独立脚本
@@ -212,7 +212,7 @@ systemctl --user enable --now obsidian-sync.timer
 
 ### Agent 漂浮窗(仅 Linux / sway)
 
-`sway/config` 里 `Alt+G` 绑定 `scripts/agent-float-toggle.sh`:未启动则拉起 `pi`,已启动则在 scratchpad 显示/隐藏。脚本路径为绝对路径,仓库位置不同需自行调整。`hypr/hyprland.conf` 用 `special:agent` 工作区绑定了同一按键。
+`sway/config` 里 `Alt+G` 绑定 `scripts/agent-float-toggle.sh`:未启动则拉起 `pi`,已启动则在 scratchpad 显示/隐藏。脚本路径为绝对路径,仓库位置不同需自行调整。`hypr/hyprland.lua` 用 `special:agent` 工作区绑定了同一按键。
 
 ### 显示管理器:ly(仅 Linux)
 

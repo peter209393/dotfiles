@@ -19,6 +19,7 @@ end)
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
+hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 
 hl.config({
     general = {

@@ -482,13 +482,14 @@ Config in `sway/config`:
 
 ## 6a. Hyprland + ly (Linux Wayland)
 
-Config in `hypr/hyprland.conf` (stowed to `~/.config/hypr/hyprland.conf`):
+Config in `hypr/hyprland.lua` (stowed to `~/.config/hypr/hyprland.lua`; needs a
+Lua-enabled Hyprland build - the old `hyprland.conf` is no longer read):
 
 - **Mod = Alt**, same vim-key window model as sway/i3: `Alt+H/J/K/L` focus,
   `Alt+Shift+H/J/K/L` move, `Alt+1..0` workspaces, `Alt+Shift+1..0` move to
   workspace. `Alt+R` resize submap (`H/J/K/L`, `Return`/`Esc` exits).
-- `Alt+Enter` foot (via `footclient`; a `foot --server` is started once) -
-  `Alt+Shift+Q` kill - `Alt+Shift+C` reload - `Alt+Shift+E` exit.
+- `Alt+Enter` alacritty - `Alt+Shift+Q` kill - `Alt+Shift+C` reload -
+  `Alt+Shift+E` exit.
 - **Shell = Noctalia** (`noctalia -d`): `Alt+P` launcher, `Alt+Shift+B` bar
   toggle, `Alt+,` settings. Lock via `Alt+Ctrl+L`. Wallpaper: random pick from
   `~/hyprland_wallpapers` at each start (clone command in README); `Alt+Ctrl+W`
