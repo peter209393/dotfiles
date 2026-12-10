@@ -1,8 +1,14 @@
-config_version = 16
+config_version = 20
+
+[audio]
+colorize_icons = true
 
 [bar.default]
 position = "top"
 reserve_space = true
+
+[dock]
+colorize_icons = true
 
 [lockscreen_widgets]
 enabled = false
@@ -95,9 +101,19 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-1", "
         show_unlock_hint = true
         show_weather = true
 
+[notification]
+colorize_icons = true
+
 [shell]
 app_icon_color = "#ffffff"
-app_icon_colorize = true
+polkit_colorize_icons = true
+screen_time_colorize_icons = true
+
+    [shell.launcher]
+    colorize_icons = true
+
+    [shell.window_switcher]
+    colorize_icons = true
 
 [theme]
 builtin = "Ayu"
@@ -116,11 +132,10 @@ directory = "/home/peter/hyprland_wallpapers"
     recursive = false
 
     [wallpaper.default]
-    [wallpaper.default]
-    path = "/home/peter/hyprland_wallpapers/ign_zorin.png"
+    path = "/home/peter/hyprland_wallpapers/00001-GUWEIZ-mage.jpg"
 
     [wallpaper.last]
-    path = "/home/peter/hyprland_wallpapers/ign_zorin.png"
+    path = "/home/peter/hyprland_wallpapers/00001-GUWEIZ-mage.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/peter/hyprland_wallpapers/1347284.png"
@@ -129,4 +144,16 @@ directory = "/home/peter/hyprland_wallpapers"
     path = "/home/peter/hyprland_wallpapers/tacosauceninja-shadows-die-twice.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/peter/hyprland_wallpapers/ign_zorin.png"
+    path = "/home/peter/hyprland_wallpapers/00001-GUWEIZ-mage.jpg"
+
+[widget.active_window]
+colorize_icons = true
+
+[widget.taskbar]
+colorize_icons = true
+
+[widget.tray]
+colorize_icons = true
+
+[widget.workspaces]
+colorize_icons = true

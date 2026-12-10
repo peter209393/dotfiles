@@ -169,3 +169,7 @@ end
 
 # Added by get-aspire-cli.sh
 fish_add_path $HOME/.aspire/bin
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/peter/.local/bin" $PATH
