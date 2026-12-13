@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.md)
 
-个人 dotfiles 仓库,包含 **Fish**、**Neovim**、**Helix**、**Ghostty**、**Alacritty**、**i3 / Sway / Hyprland / Waybar / Noctalia** 的配置,以及 **Obsidian 同步**、**agent 漂浮窗**等辅助脚本。
+个人 dotfiles 仓库,包含 **Fish**、**Neovim**、**Ghostty**、**Alacritty**、**i3 / Sway / Hyprland / Waybar / Noctalia** 的配置,以及 **Obsidian 同步**、**agent 漂浮窗**等辅助脚本。
 
 支持 **macOS** 和 **Linux**(Arch / Debian / Ubuntu / Fedora)。一条命令即可在空白机器上完成全部安装。
 
@@ -25,7 +25,7 @@ cd ~/works/dotfiles
 
 1. **系统包** — macOS 用 Homebrew,Linux 用发行版自带包管理器
 2. **Oh My Tmux!** — 克隆上游到 `~/.tmux`,软链 `~/.tmux.conf`
-3. **Stow 软链接** — `fish/ nvim/ helix/ alacritty/ ghostty/ fcitx5/ i3/ sway/ waybar/ hypr/ noctalia/` 全部链接到 `~/.config/`
+3. **Stow 软链接** — `fish/ nvim/ alacritty/ ghostty/ fcitx5/ i3/ sway/ waybar/ hypr/ noctalia/` 全部链接到 `~/.config/`
 4. **Fish 插件** — Fisher + 4 个插件(写进 `fish_plugins`;部分插件文件已 vendored 在仓库内)
 5. **Neovim 插件** — lazy.nvim 首次启动自动拉取
 6. **环境变量文件** — `conf.d/_99_dotfiles_env.fish`(代理 / fcitx)
@@ -63,7 +63,6 @@ dotfiles/
 │   ├── init.lua
 │   ├── lazy-lock.json        # 插件版本锁
 │   └── lua/{config,plugins}/
-├── helix/                   # Helix 编辑器(config.toml + themes/)
 ├── fcitx5/                   # fcitx5 输入法(config、profile、conf/*.conf)
 ├── i3/                       # i3 窗口管理器配置
 ├── sway/                     # Sway 窗口管理器配置
@@ -84,7 +83,7 @@ dotfiles/
 
 ### macOS(Homebrew)
 
-**Brew formulae:** `stow fish neovim helix fzf eza fd bat zoxide thefuck lazygit ripgrep jq gh git asdf rustup-init btop`
+**Brew formulae:** `stow fish neovim fzf eza fd bat zoxide thefuck lazygit ripgrep jq gh git asdf rustup-init btop`
 
 **Brew casks:** `alacritty ghostty raycast visual-studio-code iterm2 font-fira-code-nerd-font`
 
@@ -108,14 +107,14 @@ dotfiles/
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install stow fish neovim helix fzf eza fd bat zoxide thefuck lazygit ripgrep jq gh git asdf rustup-init btop
+brew install stow fish neovim fzf eza fd bat zoxide thefuck lazygit ripgrep jq gh git asdf rustup-init btop
 brew install --cask alacritty ghostty raycast visual-studio-code iterm2 font-fira-code-nerd-font
 ```
 
 **Arch Linux:**
 
 ```bash
-sudo pacman -S --needed stow fish neovim helix fzf eza fd bat zoxide thefuck lazygit ripgrep jq github-cli git btop alacritty ghostty hyprland foot noctalia dunst wl-clipboard xclip hyprpolkitagent brightnessctl xdg-desktop-portal-hyprland grim slurp ly ttf-firacode-nerd thunar thunar-archive-plugin thunar-volman
+sudo pacman -S --needed stow fish neovim fzf eza fd bat zoxide thefuck lazygit ripgrep jq github-cli git btop alacritty ghostty hyprland noctalia dunst wl-clipboard xclip hyprpolkitagent brightnessctl xdg-desktop-portal-hyprland grim slurp ly ttf-firacode-nerd thunar thunar-archive-plugin thunar-volman
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 ```
 
@@ -132,7 +131,7 @@ curl -sL https://github.com/eza-community/eza/releases/latest/download/eza-x86_6
   | sudo tar -xz -C /usr/local/bin eza
 ```
 
-**Fedora:** `sudo dnf install -y stow fish neovim helix fzf eza fd bat zoxide ripgrep jq gh git btop`,Rust 同上。
+**Fedora:** `sudo dnf install -y stow fish neovim fzf eza fd bat zoxide ripgrep jq gh git btop`,Rust 同上。
 
 ### 2. Oh My Tmux!
 
@@ -146,7 +145,7 @@ ln -sf .tmux/.tmux.conf ~/.tmux.conf
 ```bash
 cd ~/works/dotfiles
 mkdir -p ~/.config
-for pkg in fish nvim helix alacritty ghostty fcitx5 i3 sway waybar hypr; do
+for pkg in fish nvim alacritty ghostty fcitx5 i3 sway waybar hypr; do
     mkdir -p ~/.config/$pkg
     stow --restow --target=$HOME/.config/$pkg $pkg
 done
@@ -244,7 +243,7 @@ voice-type 令牌同样从这里导出(环境变量)。
 | 包管理器 | Homebrew | pacman / apt / dnf |
 | 窗口管理器 | Raycast | i3 / Sway / Hyprland |
 | 状态栏 | macOS 菜单栏 | Waybar / Noctalia |
-| 终端 | Alacritty / Ghostty | Foot / Alacritty / Ghostty |
+| 终端 | Alacritty / Ghostty | Alacritty / Ghostty |
 | Fish 路径 | `/opt/homebrew/bin/fish`(arm64) | `/usr/bin/fish` |
 | Rust | `rustup-init`(brew) | `rustup`(脚本) |
 | 附加脚本 | — | agent 漂浮窗、Obsidian 同步 |
@@ -261,7 +260,6 @@ fish --version
 nvim --version | head -1
 alacritty --version
 ghostty +version
-hx --version
 stow --version
 
 # 关键命令应存在
@@ -283,7 +281,7 @@ nvim +":Mason" +qa
 
 ```bash
 cd ~/works/dotfiles
-for pkg in fish nvim helix alacritty ghostty fcitx5 i3 sway waybar hypr noctalia; do
+for pkg in fish nvim alacritty ghostty fcitx5 i3 sway waybar hypr noctalia; do
     stow --delete --target=$HOME/.config/$pkg $pkg
 done
 

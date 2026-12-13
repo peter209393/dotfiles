@@ -1,7 +1,7 @@
 # Dotfiles - Complete Feature Guide
 
 A cross-platform (**macOS** + **Linux**) dotfiles repo for **Fish**, **Neovim**,
-**Helix**, **Alacritty**, **Ghostty**, **i3 / Sway / Hyprland / Waybar**, **ly**, and **tmux**. Entry point is `install.sh`.
+**Alacritty**, **Ghostty**, **i3 / Sway / Hyprland / Waybar**, **ly**, and **tmux**. Entry point is `install.sh`.
 
 > See `readme.md` for install steps. This file documents **what each config does
 > and how to use every feature**.
@@ -24,11 +24,10 @@ A cross-platform (**macOS** + **Linux**) dotfiles repo for **Fish**, **Neovim**,
 - [6a. Hyprland + ly (Linux Wayland)](#6a-hyprland--ly-linux-wayland)
 - [7. Waybar](#7-waybar)
 - [8. Tmux (Oh My Tmux!)](#8-tmux-oh-my-tmux)
-- [9. Helix](#9-helix)
-- [10. fcitx5 (input method)](#10-fcitx5-input-method)
-- [11. Platform cheat-sheet](#11-platform-cheat-sheet)
-- [12. Daily-use quick start](#12-daily-use-quick-start)
-- [13. Extending the config](#13-extending-the-config)
+- [9. fcitx5 (input method)](#9-fcitx5-input-method)
+- [10. Platform cheat-sheet](#10-platform-cheat-sheet)
+- [11. Daily-use quick start](#11-daily-use-quick-start)
+- [12. Extending the config](#12-extending-the-config)
 
 ---
 
@@ -59,7 +58,6 @@ It is **idempotent** - safe to re-run. The flow:
 ```
 fish/      -> ~/.config/fish
 nvim/      -> ~/.config/nvim
-helix/     -> ~/.config/helix
 alacritty/ -> ~/.config/alacritty
 ghostty/   -> ~/.config/ghostty
 fcitx5/    -> ~/.config/fcitx5   (conf/cached_layouts stays local)
@@ -78,7 +76,7 @@ kept as `config.ini.orig`; package upgrades surface as `.pacnew`).
 **Verify after install:**
 
 ```bash
-fish --version; nvim --version | head -1; hx --version; alacritty --version; ghostty +version
+fish --version; nvim --version | head -1; alacritty --version; ghostty +version
 command -v fzf eza fd bat zoxide lazygit gh
 exec fish                       # reload shell
 nvim +":Lazy" +qa               # plugin status
@@ -511,7 +509,7 @@ Lua-enabled Hyprland build - the old `hyprland.conf` is no longer read):
 - Media keys: volume/mute (pulse), brightness 5% steps; screenshots: `Print`
   full -> clipboard, `Alt+Shift+S` region -> clipboard, `Alt+Ctrl+S` region ->
   `~/Pictures/`.
-- Autostarts: foot server, noctalia, fcitx5, hyprpolkitagent; restarts pipewire /
+- Autostarts: noctalia, fcitx5, hyprpolkitagent; restarts pipewire /
   wireplumber / xdg-desktop-portal(-hyprland).
 - Android Emulator and `agent-float` windows float automatically.
 
@@ -605,36 +603,7 @@ Key customizations:
 
 ---
 
-## 9. Helix
-
-Stowed to `~/.config/helix` (`helix/config.toml`). A modal editor that works
-out of the box - pairs well with Neovim on remote or minimal machines.
-
-- **Theme:** `base16_transparent` - dark, keeps the terminal background
-  (transparent) so the compositor wallpaper shows through. Try others at
-  runtime with `:theme <Tab>`; write the winner into `theme =`.
-- **Editing:** true color; buffer tabs appear only with multiple files;
-  cursor line highlight; **relative line numbers** (`5j` / `3k` jumps).
-- **Shell commands:** `:sh` and friends run through a **login fish** shell
-  (`shell = ["fish", "-l", "-c"]`), so PATH and env match your interactive
-  shell.
-- **Cursor shapes:** bar (insert), block (normal), underline (select).
-- **Status line:** left = mode, spinner, file name, modification indicator;
-  right = git branch, diagnostics, selections, position, encoding, line
-  ending. **Indent guides** are on.
-- **Custom themes:** drop a `themes/*.toml` from
-  [tinted-helix](https://github.com/tinted-theming/tinted-helix) into
-  `helix/themes/` (or write one that `inherits` a built-in and overrides a few
-  `palette` slots). The file name becomes the theme name (`:theme mytheme`).
-  See `helix/themes/README.md`.
-
-Daily keys (Helix default): selections follow the cursor; `v` select, `x`
-expand line, `%` whole file, `Space` leader (file picker, grep), `:` command
-mode. Docs: https://docs.helix-editor.com/configuration.html
-
----
-
-## 10. fcitx5 (input method)
+## 9. fcitx5 (input method)
 
 Tracked as its own stow package - `fcitx5/config`, `fcitx5/profile` and
 `fcitx5/conf/*.conf` link into `~/.config/fcitx5/`. `conf/cached_layouts` is a
@@ -671,7 +640,7 @@ config does not silently drift back out of the repo.
 
 ---
 
-## 11. Platform cheat-sheet
+## 10. Platform cheat-sheet
 
 | Component | macOS | Linux |
 |---|---|---|
@@ -689,7 +658,7 @@ serves both OSes**.
 
 ---
 
-## 12. Daily-use quick start
+## 11. Daily-use quick start
 
 ```bash
 # shell
@@ -723,7 +692,7 @@ gd / gr             " lsp go-to definition / references
 
 ---
 
-## 13. Extending the config
+## 12. Extending the config
 
 - **Fish function:** drop `~/.config/fish/functions/foo.fish` (auto-available).
 - **Fish config snippet:** drop `~/.config/fish/conf.d/foo.fish` (auto-sourced).

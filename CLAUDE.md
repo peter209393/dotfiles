@@ -28,7 +28,7 @@ nvim --headless "+Lazy! sync" +qa   # verify nvim plugin changes
 `~/.config` target:
 
 ```
-stow --restow --target=$HOME/.config/<pkg> <pkg>     # fish nvim helix alacritty ghostty fcitx5 i3 sway waybar
+stow --restow --target=$HOME/.config/<pkg> <pkg>     # fish nvim alacritty ghostty fcitx5 i3 sway waybar hypr noctalia
 stow --restow --target=$HOME                tmux
 ```
 
@@ -71,8 +71,7 @@ creating or deleting one requires `./install.sh --stow-only`.**
   breaks `--stow-only` for every package after it.** stow then sees its own files
   as "existing non-link targets", aborts, and `set -euo pipefail` kills the run
   mid-loop, silently leaving later packages unlinked. The target must be a real
-  directory holding stow's per-file links. `helix` was in this state until
-  2026-09-18 and it was swallowing `sway`, `waybar`, `i3` and `tmux`.
+  directory holding stow's per-file links.
 - The Linux extras assume the repo is at `~/dotfiles`, not `~/works/dotfiles`:
   `sway/config:305` hardcodes `/home/peter/dotfiles/scripts/agent-float-toggle.sh`
   and `systemd/user/obsidian-sync.service` uses `%h/dotfiles/scripts/...`.

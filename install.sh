@@ -94,7 +94,6 @@ install_macos_packages() {
         stow
         fish
         neovim
-        helix
         fzf
         eza
         fd
@@ -136,7 +135,7 @@ install_linux_packages() {
     local pkgs=()
     case "$LINUX_DISTRO" in
         arch)
-            pkgs=(stow fish neovim helix fzf eza fd bat zoxide thefuck lazygit ripgrep jq github-cli git btop alacritty ghostty hyprland foot noctalia dunst wl-clipboard xclip hyprpolkitagent brightnessctl xdg-desktop-portal-hyprland grim slurp ly ttf-firacode-nerd thunar thunar-archive-plugin thunar-volman)
+            pkgs=(stow fish neovim fzf eza fd bat zoxide thefuck lazygit ripgrep jq github-cli git btop alacritty ghostty hyprland noctalia dunst wl-clipboard xclip hyprpolkitagent brightnessctl xdg-desktop-portal-hyprland grim slurp ly ttf-firacode-nerd thunar thunar-archive-plugin thunar-volman)
             log "使用 pacman 安装"
             # 先批量装;失败(例如某包依赖升级会破坏其它已装包,如 emacs vs tree-sitter)则逐个装,
             # 避免一个依赖冲突阻塞整批安装。
@@ -176,7 +175,7 @@ install_linux_packages() {
             fi
             ;;
         fedora)
-            pkgs=(stow fish neovim helix fzf eza fd bat zoxide ripgrep jq gh git btop)
+            pkgs=(stow fish neovim fzf eza fd bat zoxide ripgrep jq gh git btop)
             log "使用 dnf 安装"
             if ! sudo dnf install -y "${pkgs[@]}"; then
                 warn "批量安装失败,逐个重试"
@@ -214,7 +213,6 @@ stow_packages() {
     declare -A targets=(
         [fish]="$HOME/.config/fish"
         [nvim]="$HOME/.config/nvim"
-        [helix]="$HOME/.config/helix"
         [alacritty]="$HOME/.config/alacritty"
         [ghostty]="$HOME/.config/ghostty"
         [fcitx5]="$HOME/.config/fcitx5"
@@ -227,7 +225,7 @@ stow_packages() {
     )
     # 注意:ly 的配置在 /etc/ly(root 所有),stow 覆盖不到,由 setup_ly 单独部署
 
-    for pkg in fish nvim helix alacritty ghostty fcitx5 i3 sway waybar hypr noctalia tmux; do
+    for pkg in fish nvim alacritty ghostty fcitx5 i3 sway waybar hypr noctalia tmux; do
         if [ -d "$pkg" ]; then
             local target="${targets[$pkg]}"
             # fish_variables 由 fish 原子重写(set -U 后即变成普通文件),纳入链接必卡死 stow

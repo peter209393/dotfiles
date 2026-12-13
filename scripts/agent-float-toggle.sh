@@ -12,13 +12,9 @@ AGENT_DIR=$HOME/works/ai/agent
 
 spawn_agent() {
     mkdir -p "$AGENT_DIR"
-    # foot server 未启动则先拉起(sway 会话没有自动启动;footclient 会一直阻塞等 server)
-    if ! pgrep -x foot >/dev/null 2>&1; then
-        foot --server >/dev/null 2>&1 &
-    fi
     # 用登录 fish 包一层:完整加载用户 shell config(PATH/环境变量)后再 exec pi
-    footclient --app-id agent-float --working-directory="$AGENT_DIR" \
-        fish --login -c "exec $PI" >/dev/null 2>&1 &
+    ghostty --class=agent-float --working-directory="$AGENT_DIR" \
+        -e fish --login -c "exec $PI" >/dev/null 2>&1 &
 }
 
 # 等待窗口 map 完成(持锁期间连按直接退出,避免重复 spawn)
