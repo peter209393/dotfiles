@@ -310,3 +310,8 @@ bindsym $mod+g exec /home/peter/dotfiles/scripts/agent-float-toggle.sh
 
 # 锁屏(Ctrl+Alt+L,与 GNOME/KDE/Windows 惯例一致;仅 Linux/sway 生效)
 bindsym $mod+Ctrl+l exec swaylock -f -c 1E1E2E
+
+# 墙纸:Alt+Ctrl+W 随机(与 Hyprland 同键),Alt+Ctrl+Shift+W 下一张
+# 图片库与 Hyprland 共用 ~/hyprland_wallpapers;重新登录会被 config 顶部的静态 bg 覆盖
+bindsym $mod+Ctrl+w exec /home/peter/dotfiles/scripts/wallpaper-cycle.sh random
+bindsym $mod+Ctrl+Shift+w exec /home/peter/dotfiles/scripts/wallpaper-cycle.sh next

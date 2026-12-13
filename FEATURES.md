@@ -464,6 +464,10 @@ Config in `sway/config`:
   adjust the focused workspace, `0` resets, `Esc` exits).
 - `Alt+P` opens **Vicinae** launcher; `Print` = full screenshot to clipboard;
   `Alt+Shift+S` = region to clipboard; `Alt+Ctrl+S` = region to file.
+- **Wallpaper:** `Alt+Ctrl+W` random (same key as Hyprland), `Alt+Ctrl+Shift+W`
+  next, via `scripts/wallpaper-cycle.sh` (`next`/`prev`/`random`) cycling
+  `~/hyprland_wallpapers` - the same library Hyprland/Noctalia uses. The static
+  `output * bg` line in the config wins again at next login.
 - **Autostarts:** fcitx5 (input method), voice-type (ZAI), vicinae server, dunst
   (notifications); restarts pipewire / wireplumber / xdg-desktop-portal.
   `blueman-applet` and `nm-applet` are **commented out on purpose** - their tray
