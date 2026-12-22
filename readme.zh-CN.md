@@ -337,3 +337,4 @@ rm -f ~/.config/systemd/user/obsidian-sync.{service,timer}
 - **nvim 插件装不上** — 检查 `git`、`gcc`/`make`/`unzip`、网络和代理;用同步模式重试:`nvim --headless "+Lazy! clean" "+Lazy! install" +qa`。
 - **alacritty 字体方块** — 确认已安装 FiraCode Nerd Font(macOS 为 `font-fira-code-nerd-font`,Arch Linux 为 `ttf-firacode-nerd`)。
 - **Obsidian 同步失败** — 看 `~/.local/state/obsidian-sync.log`;授权过期则 `rclone config reconnect gdrive:`;基线损坏用 `obsidian-gdrive-sync.sh --resync`。
+- **`df -h` 卡死 / Google Drive 挂载卡住** — Tailscale MagicDNS (`100.100.100.100`) 间歇性解析失败,rclone 挂载堵死 FUSE 请求队列,`df` 卡在 statfs 上。根治:`sudo tailscale set --accept-dns=false`(回到系统默认 DNS,代价是 MagicDNS 域名不可用),或在 tailnet 管理后台把全局 DNS 设成稳定的公共解析(1.1.1.1 / 8.8.8.8)。临时解锁:`systemctl --user restart gdrive-mount.service`;`df -h -x fuse.rclone` 不碰该挂载。
