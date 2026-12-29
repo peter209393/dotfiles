@@ -25,7 +25,7 @@ set $menu wmenu-run
 #output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 
 #output * bg /usr/share/backgrounds/sway/new-zealand-wallpaper.jpg fill
-output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_2048x1536.png fill
+# 壁纸不再写死:启动/重载时由 wallpaper-cycle.sh random 从 ~/hyprland_wallpapers 随机选一张
 #feh --bg-scale ~/.wallpaper/new-zealand-wallpaper.jpg &
 
 #
@@ -281,6 +281,8 @@ exec_always fcitx5 -d
 #exec_always sh -c 'pgrep -x voice-type >/dev/null || ZAI_API_TOKEN=$ZAI_API_TOKEN VT_ARK_PLAN_API_KEY=$VT_ARK_PLAN_API_KEY VT_ARK_API_KEY=$VT_ARK_API_KEY voice-type'
 exec_always vicinae server
 exec_always --no-startup-id dunst
+# 启动和重载时随机换一张壁纸(与 Hyprland/Noctalia 共用 ~/hyprland_wallpapers)
+exec_always --no-startup-id /home/peter/dotfiles/scripts/wallpaper-cycle.sh random
 
 exec_always systemctl --user restart \
   pipewire \
@@ -288,7 +290,10 @@ exec_always systemctl --user restart \
   xdg-desktop-portal \
   xdg-desktop-portal-wlr
 
-output DP-1 scale 1
+# 4K 显示器 1.5 倍缩放(≈ 2560x1440 逻辑分辨率;与 hypr/hyprland.lua 一致)
+# Unknown-1 为 GPU 未初始化时 simpledrm 的 1024x768 回退输出,显式保持 1 倍避免画面缩得过小
+output * scale 1.5
+output Unknown-1 scale 1
 # bindsym $mod+p exec wofi --show drun
 bindsym $mod+p exec vicinae open
 # 截全屏 → 剪贴板
@@ -303,6 +308,7 @@ for_window [title="(?i)Android Emulator"] floating enable
 # AI agent 漂浮聊天窗口(默认 pi,工作目录 ~/works/ai/agent)
 # sticky: 在每一个工作区可见(画中画); 400x650 聊天比例
 for_window [app_id="agent-float"] floating enable, sticky enable, resize set 400 650, move position center
+for_window [app_id="bluetooth-menu"] floating enable, resize set 560 420, move position center
 # Alt+G: 显示/隐藏 agent 聊天窗口(未启动则自动拉起 claude)
 # Alt+G: 显示/隐藏 agent 聊天窗口(未启动则自动拉起 pi)
 # sway 仅存在于 Linux,macOS 不加载此文件,快捷键与窗口均不生效
@@ -312,6 +318,6 @@ bindsym $mod+g exec /home/peter/dotfiles/scripts/agent-float-toggle.sh
 bindsym $mod+Ctrl+l exec swaylock -f -c 1E1E2E
 
 # 墙纸:Alt+Ctrl+W 随机(与 Hyprland 同键),Alt+Ctrl+Shift+W 下一张
-# 图片库与 Hyprland 共用 ~/hyprland_wallpapers;重新登录会被 config 顶部的静态 bg 覆盖
+# 图片库与 Hyprland 共用 ~/hyprland_wallpapers;启动和重载时也会随机换一张
 bindsym $mod+Ctrl+w exec /home/peter/dotfiles/scripts/wallpaper-cycle.sh random
 bindsym $mod+Ctrl+Shift+w exec /home/peter/dotfiles/scripts/wallpaper-cycle.sh next

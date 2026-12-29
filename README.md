@@ -74,6 +74,7 @@ dotfiles/
 ├── scripts/                  # standalone scripts
 │   ├── agent-float-toggle.sh   # sway/Hyprland Alt+G floating agent chat window (Linux only)
 │   ├── obsidian-gdrive-sync.sh # Obsidian vault <-> Google Drive two-way sync (rclone bisync)
+│   ├── bluetooth-menu.sh       # Waybar Bluetooth click menu (connect/scan/power)
 │   ├── wallpaper-cycle.sh      # sway Alt+Ctrl+W wallpaper switcher
 │   ├── waybar-mono-tray.sh     # waybar launcher wrapper with monochrome tray proxy
 │   ├── sni-mono-proxy.py       # SNI tray icon monochrome recoloring proxy
@@ -242,10 +243,12 @@ Logs go to `~/.local/state/obsidian-sync.log`. Before a big vault reorganization
 ### Display manager: ly (Linux only)
 
 `install.sh` symlinks `ly/config.ini` -> `/etc/ly/config.ini` (the stock file is
-kept as `config.ini.orig`) and enables `ly@tty2.service`. Pick **Hyprland** once
-at the greeter (arrow keys; `save = true` remembers it). Bare tty1 logins still
-auto-start sway from the tail of `fish/config.fish`; a ly session sets
-`XDG_SESSION_DESKTOP`, so the fallback is skipped there.
+kept as `config.ini.orig`), disables any conflicting display manager (such as
+`lightdm` / `gdm` / `sddm` via `display-manager.service`) and `getty@tty2.service`,
+and enables `ly@tty2.service`. Pick **Hyprland** once at the greeter (arrow keys;
+`save = true` remembers it). Bare tty1 logins still auto-start sway from the tail
+of `fish/config.fish`; a ly session sets `XDG_SESSION_DESKTOP`, so the fallback
+is skipped there.
 
 ### Wallpapers (Linux / Noctalia)
 

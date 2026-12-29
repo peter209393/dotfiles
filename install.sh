@@ -344,6 +344,33 @@ setup_ly() {
     fi
     sudo mkdir -p /etc/ly || return 1
     sudo ln -sf "$REPO_ROOT/ly/config.ini" /etc/ly/config.ini || warn "ly 配置链接失败"
+
+    # 禁用其它已启用的显示管理器(如 lightdm/gdm/sddm/greetd),避免开机劫持登录界面
+    # 不加 --now,避免中断当前正在运行的桌面会话
+    if [ -L /etc/systemd/system/display-manager.service ]; then
+        local dm_target cur_dm
+        dm_target="$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)"
+        cur_dm="${dm_target##*/}"
+        if [ -n "$cur_dm" ] && [[ "$cur_dm" != ly*.service ]]; then
+            log "禁用冲突的显示管理器: $cur_dm"
+            sudo systemctl disable "$cur_dm" >/dev/null 2>&1 || warn "禁用 $cur_dm 失败"
+        fi
+        if [ -L /etc/systemd/system/display-manager.service ]; then
+            sudo systemctl disable display-manager.service >/dev/null 2>&1 || true
+        fi
+    fi
+    local dm
+    for dm in lightdm gdm gdm3 sddm lxdm greetd slim xdm; do
+        if systemctl is-enabled "${dm}.service" >/dev/null 2>&1; then
+            log "禁用冲突的显示管理器: ${dm}.service"
+            sudo systemctl disable "${dm}.service" >/dev/null 2>&1 || warn "禁用 ${dm}.service 失败"
+        fi
+    done
+
+    # 避免 getty@tty2 与 ly@tty2 争抢 tty2
+    if systemctl is-enabled getty@tty2.service >/dev/null 2>&1; then
+        sudo systemctl disable getty@tty2.service >/dev/null 2>&1 || warn "禁用 getty@tty2 失败"
+    fi
     sudo systemctl enable ly@tty2.service >/dev/null 2>&1 || warn "ly@tty2 服务启用失败"
 }
 

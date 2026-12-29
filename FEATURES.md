@@ -464,15 +464,18 @@ Config in `sway/config`:
   `Alt+Shift+S` = region to clipboard; `Alt+Ctrl+S` = region to file.
 - **Wallpaper:** `Alt+Ctrl+W` random (same key as Hyprland), `Alt+Ctrl+Shift+W`
   next, via `scripts/wallpaper-cycle.sh` (`next`/`prev`/`random`) cycling
-  `~/hyprland_wallpapers` - the same library Hyprland/Noctalia uses. The static
-  `output * bg` line in the config wins again at next login.
+  `~/hyprland_wallpapers` - the same library Hyprland/Noctalia uses. The same
+  script runs with `random` at startup and on config reload, so a random
+  wallpaper is picked automatically at login instead of the old static
+  `output * bg` image.
 - **Autostarts:** fcitx5 (input method), voice-type (ZAI), vicinae server, dunst
   (notifications); restarts pipewire / wireplumber / xdg-desktop-portal.
   `blueman-applet` and `nm-applet` are **commented out on purpose** - their tray
   icons are the only colour left on an otherwise monochrome bar, and Waybar
-  already covers the network. Bluetooth and NetworkManager themselves are
-  untouched: `blueman-manager`, `nm-connection-editor` (click the Waybar WiFi
-  glyph) and `nmtui` all still work.
+  already covers the network and Bluetooth. Click the Waybar Bluetooth glyph to
+  open `scripts/bluetooth-menu.sh` (paired / discovered devices, connect /
+  disconnect / pair, scan, power). NetworkManager itself is untouched:
+  `nm-connection-editor` (click the Waybar WiFi glyph) and `nmtui` still work.
 - `Ctrl` remapped to CapsLock (`xkb_options ctrl:nocaps`); adaptive sync and 10-bit
   color off (both caused whole-screen stalls on the Intel eDP panel); `DP-1` scaled 1.5x.
 - Bar = **Waybar** (bottom). Android Emulator floats.
@@ -493,9 +496,10 @@ Lua-enabled Hyprland build - the old `hyprland.conf` is no longer read):
 - `Alt+Enter` alacritty - `Alt+Shift+Q` kill - `Alt+Shift+C` reload -
   `Alt+Shift+E` exit.
 - **Shell = Noctalia** (`noctalia -d`): `Alt+P` launcher, `Alt+Shift+B` bar
-  toggle, `Alt+,` settings. Lock via `Alt+Ctrl+L`. Wallpaper: random pick from
-  `~/hyprland_wallpapers` at each start (clone command in README); `Alt+Ctrl+W`
-  picks a new random one now.
+  toggle, `Alt+,` settings. Lock via `Alt+Ctrl+L`. `noctalia/settings.toml`
+  sets 1.5x scale (`[accessibility].ui_scale` and `[bar.default].scale`).
+  Wallpaper: random pick from `~/hyprland_wallpapers` at each start (clone
+  command in README); `Alt+Ctrl+W` picks a new random one now.
 - **Window groups** driven by `scripts/win-stack.py`: `Alt+S` stacks every
   tiled window on the workspace into one group, `Alt+E` unstacks; `Alt+W` /
   `Alt+Shift+W` cycle group members.
@@ -505,6 +509,8 @@ Lua-enabled Hyprland build - the old `hyprland.conf` is no longer read):
 - Flat by design: no blur, no shadows, no animations, `rounding = 0`, gaps 10/20,
   2px Catppuccin Mocha borders (mauve active / surface inactive). Monitor at
   `preferred`, **1.5x scale**, `xwayland force_zero_scaling`.
+  `Unknown-1` (the simpledrm fallback when the GPU driver fails to initialize)
+  stays at 1x unless the firmware gives it a 4K mode.
 - Input: `ctrl:nocaps`, repeat 225ms/33Hz, natural scroll + tap-to-click.
 - Media keys: volume/mute (pulse), brightness 5% steps; screenshots: `Print`
   full -> clipboard, `Alt+Shift+S` region -> clipboard, `Alt+Ctrl+S` region ->
@@ -518,8 +524,10 @@ Lua-enabled Hyprland build - the old `hyprland.conf` is no longer read):
 - `ly/config.ini` holds only overrides (`hide_version_string`, `save = true`);
   everything else stays at ly defaults (`/etc/ly/config.ini.example` documents
   all keys).
-- `install.sh` symlinks it to `/etc/ly/config.ini` and enables `ly@tty2.service`:
-  the greeter owns **tty2**, bare tty1 logins keep the Sway fallback above.
+- `install.sh` symlinks it to `/etc/ly/config.ini`, disables conflicting display
+  managers (e.g. `lightdm` / `gdm` / `sddm`) and `getty@tty2.service`, and
+  enables `ly@tty2.service`: the greeter owns **tty2**, bare tty1 logins keep
+  the Sway fallback above.
 - Session list comes from `/usr/share/wayland-sessions`; pick **Hyprland** once
   (arrow keys move between login / password / session) - `save = true` remembers
   it. F1 shutdown, F2 reboot, F3 sleep, F7 show password.
@@ -538,9 +546,15 @@ states light up.
   `sway/workspaces` - the focused workspace renders as a bright `●`, the rest
   stay dim numbers
 - center = `clock`, `Friday 15:01`; click toggles the full date, hover = calendar
-- right = `battery`, `pulseaudio`, `network`, `tray` - **icon only**, the
-  percentages and SSID live in the tooltips. Scroll on the volume icon to adjust,
-  click to mute.
+- right = `battery`, `pulseaudio`, `network`, `bluetooth`, `tray` - **icon
+  only**, the percentages and SSID live in the tooltips. Scroll on the volume
+  icon to adjust, click to mute.
+- `bluetooth` is icon-only on the bar; the connected device alias is in the
+  tooltip. Click it to open a floating terminal menu from
+  `scripts/bluetooth-menu.sh` (`foot` or `alacritty`) that lists devices (`●` =
+  connected, `○` = paired, `+` = new), scans for new ones, connects /
+  disconnects / pairs, and toggles power. The glyph dims when Bluetooth is off
+  or has no connection.
 
 No window title on the bar. The tray is deliberately near-empty: Bluetooth and
 network applets are commented out in `sway/config`, and fcitx5's tray icon is off

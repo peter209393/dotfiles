@@ -74,6 +74,7 @@ dotfiles/
 ├── scripts/                  # 独立脚本
 │   ├── agent-float-toggle.sh   # sway / Hyprland Alt+G 漂浮 agent 聊天窗(仅 Linux)
 │   ├── obsidian-gdrive-sync.sh # Obsidian vault ↔ Google Drive 双向同步(rclone bisync)
+│   ├── bluetooth-menu.sh       # Waybar 蓝牙点击菜单(连接/扫描/开关)
 │   ├── wallpaper-cycle.sh      # sway Alt+Ctrl+W 壁纸切换
 │   ├── waybar-mono-tray.sh     # 带单色托盘代理的 waybar 启动包装
 │   ├── sni-mono-proxy.py       # SNI 托盘图标单色重着色代理
@@ -242,9 +243,11 @@ systemctl --user enable --now obsidian-sync.timer
 ### 显示管理器:ly(仅 Linux)
 
 `install.sh` 把 `ly/config.ini` 软链到 `/etc/ly/config.ini`(原厂配置保留为
-`config.ini.orig`),并启用 `ly@tty2.service`。登录界面用方向键选一次
-**Hyprland** 即可(`save = true` 会记住)。裸 tty1 登录仍从 `fish/config.fish`
-末尾自动启动 sway;ly 会话会设置 `XDG_SESSION_DESKTOP`,自动跳过该回退。
+`config.ini.orig`),自动禁用冲突的其它显示管理器(如 `lightdm` / `gdm` / `sddm`
+等 `display-manager.service`)和 `getty@tty2.service`,再启用 `ly@tty2.service`。
+登录界面用方向键选一次 **Hyprland** 即可(`save = true` 会记住)。裸 tty1 登录
+仍从 `fish/config.fish` 末尾自动启动 sway;ly 会话会设置 `XDG_SESSION_DESKTOP`,
+自动跳过该回退。
 
 ### 壁纸(Linux / Noctalia)
 

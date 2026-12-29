@@ -29,6 +29,7 @@ window#waybar {
 #battery,
 #pulseaudio,
 #network,
+#bluetooth,
 #tray,
 #mode {
   padding: 0 8px;
@@ -71,13 +72,22 @@ window#waybar {
 /* ===== 右侧图标:一律单色,状态靠明暗区分 ===== */
 #battery,
 #pulseaudio,
-#network {
+#network,
+#bluetooth {
   color: @text;
 }
 
 #pulseaudio.muted,
-#network.disconnected {
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off,
+#bluetooth.on,
+#bluetooth.no-controller {
   color: @overlay0;
+}
+
+#bluetooth.connected {
+  color: @text;
 }
 
 #battery.warning  { color: @peach; }
